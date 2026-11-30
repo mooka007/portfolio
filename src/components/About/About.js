@@ -1,7 +1,37 @@
 import "./About.css";
 import { FiCalendar } from "react-icons/fi";
+import vrboost from "../../assets/vrboost.jpg";
 
 const EXPERIENCE = [
+  {
+    company: "VR Boost Agency",
+    role: "Full-Stack Developer — Node.js, React & AI Integrations",
+    period: "Sep 2026 – Nov 2026",
+    meta: "Full-time · Casablanca, Morocco · On-site",
+    logoImg: vrboost,
+    highlights: [
+      "Built a platform made of 3 apps, all in Next.js 16, React 19 and TypeScript: the main marketing website, a Studio app with experiences, marketplace and booking, and a Payload CMS dashboard with its API.",
+      "Designed the CMS data model in Payload CMS on PostgreSQL, covering products, demos, projects, case studies, industries, insights, leads, media, users and roles.",
+      {
+        text: "Built interactive 3D and immersive demos:",
+        sub: [
+          "Matterport SDK virtual tours",
+          "A Three.js 3D lab and a 3D CGI furniture configurator",
+          "An AR navigation lab (WebXR) and a VR lab",
+          "360° immersive video",
+        ],
+      },
+      "Built \"Hub & Avatar\", a multi-user virtual tour with live video, audio and chat (LiveKit), avatars and group sessions.",
+      "Built a Studio invitation system: signed private links that expire after one hour, can be revoked or reissued, use secure HTTP-only cookies and are restricted to admins.",
+      "Built the lead and booking flows: demo, quote and contact forms connected to the CMS, plus Google Calendar scheduling, email notifications (Nodemailer) and webhooks.",
+      "Built an e-commerce marketplace with a product catalogue, product pages and quote requests.",
+      "Built a 3D capture booking flow with floor plan, BIM and CAD options.",
+      "Added French and English support with a language switcher.",
+      "Handled SEO: metadata, Open Graph, JSON-LD structured data, sitemap, robots.txt and llms.txt, plus Google Analytics and Google Tag Manager.",
+      "Set up DevOps: multi-stage Docker builds, Docker Compose, Dokploy deployment on a VPS, GitHub Actions CI and image releases to GHCR, health checks, database migrations and environment validation scripts.",
+      "Ran a security and deployment review: CORS/CSRF hardening, rate limiting, safe admin bootstrap and access-control checks.",
+    ],
+  },
   {
     company: "ARH Media",
     role: "React Native Developer Intern",
@@ -80,7 +110,13 @@ export default function About() {
         {EXPERIENCE.map((job, i) => (
           <div className="exp-card" key={i}>
             <div className="exp-header">
-              <div className="exp-logo">{job.logo}</div>
+              <div className="exp-logo">
+                {job.logoImg ? (
+                  <img src={job.logoImg} alt={`${job.company} logo`} />
+                ) : (
+                  job.logo
+                )}
+              </div>
               <div className="exp-info">
                 <div className="exp-top">
                   <span className="exp-company">{job.company}</span>
@@ -89,12 +125,24 @@ export default function About() {
                   </span>
                 </div>
                 <span className="exp-role">{job.role}</span>
+                {job.meta && <span className="exp-meta">{job.meta}</span>}
               </div>
             </div>
             <ul className="exp-highlights">
-              {job.highlights.map((h, j) => (
-                <li key={j}>{h}</li>
-              ))}
+              {job.highlights.map((h, j) =>
+                typeof h === "string" ? (
+                  <li key={j}>{h}</li>
+                ) : (
+                  <li key={j}>
+                    {h.text}
+                    <ul className="exp-sub">
+                      {h.sub.map((s, k) => (
+                        <li key={k}>{s}</li>
+                      ))}
+                    </ul>
+                  </li>
+                )
+              )}
             </ul>
           </div>
         ))}
